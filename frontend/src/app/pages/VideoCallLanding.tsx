@@ -97,7 +97,7 @@ export function VideoCallLanding() {
       >
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center shadow-lg">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-teal-900/15">
             <Video className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-2xl font-bold text-gray-900">Video Calls</h1>
@@ -111,9 +111,9 @@ export function VideoCallLanding() {
           <button
             onClick={startMeeting}
             disabled={starting}
-            className="w-full flex items-center gap-4 p-5 rounded-2xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 hover:border-purple-400 hover:shadow-md transition-all text-left group disabled:opacity-60"
+            className="w-full flex items-center gap-4 p-5 rounded-2xl border-2 border-teal-200 bg-gradient-to-br from-teal-50 to-emerald-50 hover:border-teal-500 hover:shadow-md transition-all text-left group disabled:opacity-60"
           >
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center shadow flex-shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-400 flex items-center justify-center shadow shadow-teal-900/15 flex-shrink-0 group-hover:scale-105 transition-transform">
               <Plus className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -136,7 +136,7 @@ export function VideoCallLanding() {
 
         {/* Join with code */}
         <div className="space-y-3">
-          <div className="flex items-center gap-2 p-4 rounded-2xl border-2 border-gray-200 bg-white focus-within:border-purple-400 focus-within:shadow-md transition-all">
+          <div className="flex items-center gap-2 p-4 rounded-2xl border-2 border-gray-200 bg-white focus-within:border-teal-500 focus-within:shadow-md transition-all">
             <Link2 className="w-5 h-5 text-gray-400 flex-shrink-0" />
             <input
               type="text"
@@ -154,7 +154,7 @@ export function VideoCallLanding() {
 
           <Button
             onClick={joinMeeting}
-            className="w-full bg-gradient-to-r from-purple-400 to-pink-400 hover:opacity-90 text-white py-5 text-base rounded-xl"
+            className="w-full bg-gradient-to-r from-teal-700 via-emerald-600 to-orange-500 hover:opacity-90 text-white py-5 text-base rounded-xl shadow-lg shadow-teal-900/15"
           >
             <LogIn className="w-4 h-4 mr-2" />
             Join meeting

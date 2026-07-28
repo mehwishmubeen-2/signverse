@@ -78,7 +78,7 @@ export default function VideoCallPage() {
       audio={true}
       onDisconnected={() => navigate("/")}
       onError={(err) => setError(err.message)}
-      style={{ height: "100vh", background: "#0f0f0f" }}
+      style={{ height: "100vh", background: "#0a1a18" }}
     >
       <CallRoom roomId={roomId!} />
       <RoomAudioRenderer />
@@ -273,7 +273,7 @@ const styles = {
     display: "flex" as const,
     flexDirection: "column" as const,
     height: "100vh",
-    background: "#0f0f0f",
+    background: "#0a1a18",
     color: "#fff",
     fontFamily: "sans-serif",
   },
@@ -282,26 +282,26 @@ const styles = {
     justifyContent: "space-between" as const,
     alignItems: "center" as const,
     padding: "10px 20px",
-    background: "#1a1a1a",
-    borderBottom: "1px solid #2a2a2a",
+    background: "#0d2420",
+    borderBottom: "1px solid #1a3a35",
     fontSize: 13,
-    color: "#aaa",
+    color: "#94a3b8",
   },
-  roomLabel: { color: "#fff", fontWeight: 500 },
+  roomLabel: { color: "#e2e8f0", fontWeight: 500 },
   roomCode: {
-    background: "#2a2a2a",
-    color: "#a78bfa",
+    background: "#1a3a35",
+    color: "#2dd4bf",
     padding: "2px 10px",
     borderRadius: 6,
     fontFamily: "monospace",
     fontSize: 14,
     letterSpacing: "0.08em",
-    border: "1px solid #3a3a3a",
+    border: "1px solid #2a4a45",
   },
   copyBtn: {
-    background: "#2a2a2a",
-    color: "#aaa",
-    border: "1px solid #3a3a3a",
+    background: "#1a3a35",
+    color: "#94a3b8",
+    border: "1px solid #2a4a45",
     borderRadius: 6,
     padding: "3px 12px",
     cursor: "pointer",
@@ -330,21 +330,21 @@ const styles = {
     alignItems: "center" as const,
     justifyContent: "center" as const,
     height: "100vh",
-    background: "#0f0f0f",
+    background: "#0a1a18",
     color: "#fff",
   },
   spinner: {
     width: 36,
     height: 36,
-    border: "3px solid #333",
-    borderTop: "3px solid #534AB7",
+    border: "3px solid #1a3a35",
+    borderTop: "3px solid #14b8a6",
     borderRadius: "50%",
     animation: "lk-spin 0.9s linear infinite",
   },
   backBtn: {
-    background: "#222",
-    color: "#fff",
-    border: "1px solid #444",
+    background: "#1a3a35",
+    color: "#e2e8f0",
+    border: "1px solid #2a4a45",
     borderRadius: 8,
     padding: "8px 18px",
     cursor: "pointer",

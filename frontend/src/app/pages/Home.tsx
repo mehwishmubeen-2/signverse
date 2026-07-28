@@ -30,35 +30,35 @@ export function Home() {
       title: 'AI Chatbot',
       description: 'Ask our AI chatbot for any sign and get instant video demonstrations',
       path: '/dictionary',
-      gradient: 'from-blue-400 to-cyan-400'
+      gradient: 'from-teal-600 to-emerald-400'
     },
     {
       icon: Camera,
       title: 'Sign to Text',
       description: 'Translate sign language to text using AI recognition',
       path: '/sign-to-text',
-      gradient: 'from-green-400 to-emerald-400'
+      gradient: 'from-emerald-600 to-teal-400'
     },
     {
       icon: Mic,
       title: 'Voice to Text',
       description: 'Convert speech to text',
       path: '/voice-to-text',
-      gradient: 'from-orange-400 to-red-400'
+      gradient: 'from-orange-500 to-amber-400'
     },
     {
       icon: Video,
       title: 'Video Call Translation',
       description: 'Live video calls with real-time voice and sign translation',
       path: '/video-call',
-      gradient: 'from-purple-400 to-pink-400',
+      gradient: 'from-rose-500 to-orange-400',
     }
   ];
 
   const stats = [
-    { icon: Users, label: 'Active Learners', value: '50K+', gradient: 'from-blue-500 to-cyan-500' },
-    { icon: BookOpen, label: 'Sign Videos', value: '10K+', gradient: 'from-purple-500 to-pink-500' },
-    { icon: TrendingUp, label: 'Accuracy Rate', value: '95%', gradient: 'from-green-500 to-emerald-500' }
+    { icon: Users, label: 'Active Learners', value: '50K+', gradient: 'from-teal-600 to-emerald-400' },
+    { icon: BookOpen, label: 'Sign Videos', value: '10K+', gradient: 'from-orange-500 to-amber-400' },
+    { icon: TrendingUp, label: 'Accuracy Rate', value: '95%', gradient: 'from-emerald-600 to-teal-400' }
   ];
 
   const benefits = [
@@ -86,64 +86,60 @@ export function Home() {
       className="space-y-12"
     >
       {/* ── Hero Section ─────────────────────────────────────────────────── */}
-      <section className="relative min-h-[50vh] md:min-h-[60vh] flex items-center justify-center mt-0">
-        <div className="absolute inset-0 overflow-hidden">
+      <section className="relative flex items-center py-10 md:py-16 mt-0">
+        {/* Ambient blobs */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
-            className="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
+            className="absolute top-0 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"
             animate={{ x: [0, 100, 0], y: [0, -50, 0], scale: [1, 1.2, 1] }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
           />
           <motion.div
-            className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"
+            className="absolute bottom-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl"
             animate={{ x: [0, -100, 0], y: [0, 50, 0], scale: [1, 1.3, 1] }}
             transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
           />
           <motion.div
-            className="absolute top-1/2 left-1/2 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl"
+            className="absolute top-1/2 left-1/2 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"
             animate={{ scale: [1, 1.5, 1], rotate: [0, 180, 360] }}
             transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
           />
         </div>
 
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <motion.div variants={itemVariants} className="space-y-5">
+        <div className="relative z-10 w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
+          {/* ── Left: text ─────────────────────────────────── */}
+          <motion.div variants={itemVariants} className="space-y-6">
             <motion.div
               animate={{ scale: [1, 1.05, 1] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="flex justify-center"
+              className="inline-block"
             >
-              <Badge className="bg-gradient-to-r from-blue-400 to-purple-600 text-white border-0 text-xs sm:text-sm px-2 sm:px-3 py-1">
-                <Sparkles className="w-3 h-3 mr-1 sm:mr-2" />
-                <span className="hidden sm:inline">Welcome to the Future of Communication</span>
-                <span className="sm:hidden">Future of Communication</span>
+              <Badge className="bg-gradient-to-r from-teal-700 to-emerald-500 text-white border-0 text-xs sm:text-sm px-3 py-1">
+                <Sparkles className="w-3 h-3 mr-2" />
+                Welcome to the Future of Communication
               </Badge>
             </motion.div>
 
             <motion.h1
-              className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight px-4"
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
+              className="text-4xl sm:text-5xl md:text-5xl font-bold leading-tight"
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.5 }}
             >
-              <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                Break Barriers
-              </span>
-              <br />
-              <span className="text-gray-900">With AI-Powered</span>
-              <br />
-              <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-orange-600 bg-clip-text text-transparent">
+              <span className="text-slate-900">Break Barriers With AI-Powered </span>
+              <span className="bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent">
                 Sign Language
               </span>
             </motion.h1>
 
             <motion.p
               variants={itemVariants}
-              className="text-base sm:text-lg text-gray-600 max-w-xl mx-auto leading-relaxed px-4"
+              className="text-base sm:text-lg text-slate-600 max-w-lg leading-relaxed"
             >
               Master sign language through real-time translation, AI conversations and video calls.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-lg mx-auto px-4">
+            <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-md">
               {benefits.map((benefit, index) => {
                 const Icon = benefit.icon;
                 return (
@@ -152,10 +148,10 @@ export function Home() {
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: 0.5 + index * 0.1 }}
-                    className="flex items-center gap-2 text-gray-700 text-left"
+                    className="flex items-center gap-2 text-slate-700"
                   >
-                    <Icon className="w-4 h-4 text-green-600 flex-shrink-0" />
-                    <span className="text-xs sm:text-sm font-medium">{benefit.text}</span>
+                    <Icon className="w-4 h-4 text-teal-700 flex-shrink-0" />
+                    <span className="text-sm font-medium">{benefit.text}</span>
                   </motion.div>
                 );
               })}
@@ -163,23 +159,20 @@ export function Home() {
 
             <motion.div
               variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-3 pt-3 justify-center px-4"
+              className="flex flex-wrap gap-3 pt-2"
             >
-              <Link to="/dictionary" className="w-full sm:w-auto">
+              <Link to="/dictionary">
                 <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
-                  <Button className="w-full sm:w-auto bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 hover:opacity-90 text-white shadow-lg px-4 sm:px-6 py-5 text-sm sm:text-base">
+                  <Button className="bg-gradient-to-r from-teal-700 via-emerald-600 to-orange-500 hover:opacity-90 text-white shadow-lg shadow-teal-900/15 px-6 py-5">
                     <Zap className="mr-2 w-4 h-4" />
                     Start Learning Now
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
                 </motion.div>
               </Link>
-              <Link to="/video-call" className="w-full sm:w-auto">
+              <Link to="/video-call">
                 <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
-                  <Button
-                    variant="outline"
-                    className="w-full sm:w-auto px-4 sm:px-6 py-5 border-2 hover:bg-gray-50 text-sm sm:text-base"
-                  >
+                  <Button variant="outline" className="px-6 py-5 border-2 border-teal-900/20 hover:bg-teal-50">
                     <Video className="mr-2 w-4 h-4" />
                     Video Call
                   </Button>
@@ -187,43 +180,28 @@ export function Home() {
               </Link>
             </motion.div>
           </motion.div>
-        </div>
 
-        <motion.div
-          variants={itemVariants}
-          initial="hidden"
-          animate="visible"
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 pointer-events-none"
-        >
-          <div className="relative h-20 w-20">
+          {/* ── Right: image ────────────────────────────────── */}
+          <motion.div
+            variants={itemVariants}
+            className="hidden md:block"
+          >
             <motion.div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-              animate={{ y: [0, -10, 0], scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+              className="relative"
             >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-400 via-purple-400 to-pink-400 flex items-center justify-center shadow-lg">
-                <Hand className="w-9 h-9 text-white" />
-              </div>
+              {/* glow halo */}
+              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-teal-400/25 to-orange-400/20 blur-2xl" />
+              <img
+                src="/sign-language-hero.png"
+                alt="Sign language communication"
+                className="relative w-full h-[400px] object-cover rounded-2xl shadow-2xl shadow-teal-900/15"
+              />
             </motion.div>
-            {[...Array(6)].map((_, i) => {
-              const angle = (i * 360) / 6;
-              const radius = 50;
-              const x = Math.cos((angle * Math.PI) / 180) * radius;
-              const y = Math.sin((angle * Math.PI) / 180) * radius;
-              return (
-                <motion.div
-                  key={i}
-                  className="absolute top-1/2 left-1/2"
-                  style={{ marginLeft: `${x}px`, marginTop: `${y}px` }}
-                  animate={{ scale: [0, 1, 0], rotate: [0, 180, 360], opacity: [0, 1, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: i * 0.3, ease: "easeInOut" }}
-                >
-                  <Sparkles className="w-3 h-3 text-yellow-400" />
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       {/* ── Stats Section ─────────────────────────────────────────────────── */}
@@ -241,7 +219,7 @@ export function Home() {
                   >
                     <Icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                   </motion.div>
-                  <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent mb-2">
+                  <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-teal-700 to-emerald-500 bg-clip-text text-transparent mb-2">
                     {stat.value}
                   </div>
                   <div className="text-xs sm:text-sm text-gray-600 font-medium">{stat.label}</div>
@@ -256,9 +234,9 @@ export function Home() {
       <motion.section variants={itemVariants} className="space-y-6 sm:space-y-8 px-4 sm:px-0">
         <div className="text-center space-y-2">
           <motion.div animate={{ rotate: [0, 360] }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }} className="inline-block">
-            <Sparkles className="w-8 h-8 sm:w-10 sm:h-10 text-purple-600 mx-auto mb-2" />
+            <Sparkles className="w-8 h-8 sm:w-10 sm:h-10 text-teal-700 mx-auto mb-2" />
           </motion.div>
-          <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent px-4">
+          <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-teal-700 to-orange-500 bg-clip-text text-transparent px-4">
             Powerful AI Features
           </h2>
           <p className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto px-4">
@@ -270,7 +248,7 @@ export function Home() {
           {features.map((feature, index) => {
             const Icon = feature.icon;
             const cardContent = (
-              <Card className="h-full hover:shadow-xl transition-all cursor-pointer group border-2 border-transparent hover:border-blue-300 bg-gradient-to-br from-white to-gray-50">
+              <Card className="h-full hover:shadow-xl transition-all cursor-pointer group border-2 border-transparent hover:border-teal-300 bg-gradient-to-br from-white to-teal-50/30">
                 <CardContent className="p-4 sm:p-5 space-y-3 sm:space-y-4">
                   <div className="flex items-center gap-3">
                     <motion.div
@@ -285,7 +263,7 @@ export function Home() {
                     </div>
                   </div>
                   <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
-                  <div className="flex items-center text-blue-600 group-hover:translate-x-2 transition-transform font-medium text-sm">
+                  <div className="flex items-center text-teal-700 group-hover:translate-x-2 transition-transform font-medium text-sm">
                     <span>Explore feature</span>
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </div>
@@ -317,7 +295,7 @@ export function Home() {
           alt="Sign language communication"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-900/95 via-purple-900/95 to-pink-900/95 flex items-center justify-center">
+        <div className="absolute inset-0 bg-gradient-to-r from-teal-900/95 via-emerald-900/90 to-orange-900/85 flex items-center justify-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -335,7 +313,7 @@ export function Home() {
               <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
                 <Link to="/video-call">
                   <Button
-                    className="bg-white text-blue-600 hover:bg-gray-100 px-4 sm:px-6 py-4 sm:py-5 text-sm sm:text-base"
+                    className="bg-white text-teal-700 hover:bg-teal-50 px-4 sm:px-6 py-4 sm:py-5 text-sm sm:text-base"
                   >
                     <Video className="mr-2 w-4 h-4" />
                     <span className="hidden sm:inline">Start Video Call</span>
@@ -387,7 +365,7 @@ export function Home() {
       <motion.section
         variants={itemVariants}
         whileHover={{ scale: 1.01 }}
-        className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 rounded-2xl p-6 sm:p-8 md:p-10 text-center text-white shadow-xl relative overflow-hidden mx-4 sm:mx-0"
+        className="bg-gradient-to-r from-teal-700 via-emerald-600 to-orange-500 rounded-2xl p-6 sm:p-8 md:p-10 text-center text-white shadow-xl shadow-teal-900/20 relative overflow-hidden mx-4 sm:mx-0"
       >
         <div className="absolute inset-0 opacity-10">
           {[...Array(20)].map((_, i) => (
@@ -413,7 +391,7 @@ export function Home() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
             <Link to="/dictionary" className="w-full sm:w-auto">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Button variant="outline" className="w-full sm:w-auto bg-white text-blue-600 hover:bg-gray-100 border-0 px-4 sm:px-6 py-4 sm:py-5 text-sm sm:text-base">
+                <Button variant="outline" className="w-full sm:w-auto bg-white text-teal-700 hover:bg-teal-50 border-0 px-4 sm:px-6 py-4 sm:py-5 text-sm sm:text-base">
                   <MessageCircle className="mr-2 w-4 h-4" />
                   Talk to AI Assistant
                 </Button>

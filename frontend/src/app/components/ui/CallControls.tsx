@@ -30,7 +30,7 @@ export default function CallControls({
         <ControlButton
           onClick={onToggleSign}
           active={signMode}
-          activeColor="#534AB7"
+          activeColor="#0d9488"
           title={signMode ? "Turn off sign captions" : "Turn on sign captions"}
           label="Sign"
           icon="✦"
@@ -38,7 +38,7 @@ export default function CallControls({
         <ControlButton
           onClick={onToggleSpeech}
           active={speechMode}
-          activeColor="#185FA5"
+          activeColor="#f97316"
           title={speechMode ? "Turn off speech captions" : "Turn on speech captions"}
           label="Speech"
           icon="🎤"
@@ -95,7 +95,7 @@ function IconButton({
       title={title}
       style={{
         ...styles.iconBtn,
-        background: active && dangerWhenActive ? "#7A1F1F" : "#2a2a2a",
+        background: active && dangerWhenActive ? "#7A1F1F" : "#1a3a35",
       }}
     >
       {icon}
@@ -124,8 +124,8 @@ function ControlButton({
       title={title}
       style={{
         ...styles.textBtn,
-        background: active ? activeColor + "33" : "#2a2a2a",
-        border: active ? `1px solid ${activeColor}` : "1px solid #444",
+        background: active ? activeColor + "33" : "#1a3a35",
+        border: active ? `1px solid ${activeColor}` : "1px solid #2a4a45",
         color: active ? "#fff" : "#aaa",
       }}
     >
@@ -141,8 +141,8 @@ const styles = {
     alignItems: "center" as const,
     justifyContent: "space-between" as const,
     padding: "10px 24px",
-    background: "#1a1a1a",
-    borderTop: "1px solid #2a2a2a",
+    background: "#0d2420",
+    borderTop: "1px solid #1a3a35",
     height: 70,
   },
   section: {

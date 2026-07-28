@@ -110,7 +110,7 @@ export default function ParticipantVideoTile({
           <span
             style={{
               ...styles.captionLabel,
-              color: caption.type === "sign" ? "#9FE1CB" : "#85B7EB",
+              color: caption.type === "sign" ? "#2dd4bf" : "#fb923c",
             }}
           >
             {caption.type === "sign" ? "✦ SIGN" : "🎤 SPEECH"}
@@ -131,9 +131,9 @@ export default function ParticipantVideoTile({
             <span
               style={{
                 ...styles.badge,
-                borderColor: "#534AB7",
+                borderColor: "#0d9488",
                 color:
-                  signStatus === "detecting" ? "#9FE1CB" : "#CECBF6",
+                  signStatus === "detecting" ? "#2dd4bf" : "#99f6e4",
               }}
             >
               ✦{" "}
@@ -150,8 +150,8 @@ export default function ParticipantVideoTile({
             <span
               style={{
                 ...styles.badge,
-                borderColor: "#185FA5",
-                color: "#85B7EB",
+                borderColor: "#f97316",
+                color: "#fdba74",
               }}
             >
               🎤 Speech ON
@@ -168,10 +168,10 @@ export default function ParticipantVideoTile({
 const styles = {
   tile: {
     position: "relative" as const,
-    background: "#1a1a2e",
+    background: "#0d2420",
     borderRadius: 10,
     overflow: "hidden" as const,
-    border: "1px solid #2a2a2a",
+    border: "1px solid #1a3a35",
     minHeight: 180,
   },
   video: {
@@ -200,8 +200,8 @@ const styles = {
     width: 72,
     height: 72,
     borderRadius: "50%",
-    background: "#534AB7",
-    color: "#CECBF6",
+    background: "#0d9488",
+    color: "#ccfbf1",
     display: "flex" as const,
     alignItems: "center" as const,
     justifyContent: "center" as const,
@@ -246,7 +246,7 @@ const styles = {
     bottom: 55,
     left: "50%",
     transform: "translateX(-50%)",
-    background: "rgba(83,74,183,0.85)",
+    background: "rgba(13,148,136,0.85)",
     color: "#fff",
     fontSize: 18,
     fontWeight: 700,

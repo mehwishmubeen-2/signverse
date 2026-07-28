@@ -1,22 +1,11 @@
 import { Outlet, Link, useLocation } from 'react-router';
 import { motion } from 'motion/react';
 import {
-  Home,
-  BookOpen,
-  MessageSquare,
-  Mic,
-  Camera,
-  Video,
-  LayoutDashboard,
   User,
   Menu,
   X,
-  LogIn,
   LogOut,
-  Hand,
-  Sparkles,
-  Bot,
-  Zap
+  Hand
 } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../components/ui/button';
@@ -58,23 +47,13 @@ export function Root() {
     { name: 'Dashboard', path: '/dashboard' },
   ];
 
-  // Icons mapped by name for the nav
-  const navIcons: Record<string, React.ElementType> = {
-    'Home': Home,
-    'AI Chatbot': BookOpen,
-    'Sign to Text': Camera,
-    'Voice to Text': Mic,
-    'Video Call': Video,
-    'Dashboard': LayoutDashboard,
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(20,184,166,0.16),transparent_32%),linear-gradient(135deg,#fffaf0_0%,#f2fbf8_48%,#fff3ed_100%)] text-slate-900">
       {/* Header */}
       <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 shadow-sm"
+        className="sticky top-0 z-50 border-b border-teal-900/10 bg-white/85 shadow-[0_12px_35px_rgba(15,23,42,0.07)] backdrop-blur-xl"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
@@ -84,34 +63,32 @@ export function Root() {
               className="flex items-center space-x-3 group cursor-pointer"
             >
               <motion.div
-                className="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-400 rounded-lg flex items-center justify-center shadow-lg"
+                className="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-teal-600 via-emerald-500 to-orange-400 shadow-lg shadow-teal-900/15"
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <span className="text-white text-2xl">👋</span>
+                <Hand className="h-7 w-7 text-white" />
               </motion.div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-teal-700 via-emerald-600 to-orange-500 bg-clip-text text-2xl font-bold text-transparent">
                 SignVerse
               </span>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center space-x-2">
+            <nav className="hidden md:flex items-center gap-1 rounded-full border border-teal-900/10 bg-white/65 p-1 shadow-inner shadow-teal-900/5">
               {navigation.slice(0, 6).map((item) => {
-                const Icon = navIcons[item.name];
                 const isActive = location.pathname === item.path;
                 return (
                   <Link key={item.path} to={item.path}>
                     <motion.div
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm transition-colors ${
+                      className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                         isActive
-                          ? 'bg-gradient-to-r from-blue-400 to-purple-400 text-white'
-                          : 'text-gray-700 hover:bg-gray-100'
+                          ? 'bg-teal-700 text-white shadow-sm shadow-teal-900/20'
+                          : 'text-slate-700 hover:bg-orange-50 hover:text-teal-800'
                       }`}
                     >
-                      <Icon className="w-4 h-4" />
                       <span>{item.name}</span>
                     </motion.div>
                   </Link>
@@ -127,8 +104,7 @@ export function Root() {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                          <Button variant="outline" size="sm" className="bg-gradient-to-r from-blue-400 to-purple-400 text-white border-0 hover:opacity-90">
-                            <User className="w-4 h-4 mr-2" />
+                          <Button variant="outline" size="sm" className="border-0 bg-gradient-to-r from-teal-700 to-emerald-600 text-white shadow-sm shadow-teal-900/20 hover:from-teal-800 hover:to-emerald-700">
                             {user.email?.split('@')[0] ?? 'Profile'}
                           </Button>
                         </motion.div>
@@ -152,16 +128,14 @@ export function Root() {
                   <>
                     <Link to="/auth">
                       <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                        <Button variant="outline" size="sm" className="border-gray-300 text-gray-600 hover:bg-gray-100">
-                          <LogIn className="w-4 h-4 mr-2" />
+                        <Button variant="outline" size="sm" className="border-teal-900/20 bg-white/70 text-teal-800 hover:bg-teal-50">
                           Sign In
                         </Button>
                       </motion.div>
                     </Link>
                     <Link to="/auth?mode=signup">
                       <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                        <Button variant="outline" size="sm" className="bg-gradient-to-r from-blue-400 to-purple-400 text-white border-0 hover:opacity-90">
-                          <User className="w-4 h-4 mr-2" />
+                        <Button variant="outline" size="sm" className="border-0 bg-gradient-to-r from-teal-700 to-orange-500 text-white shadow-sm shadow-teal-900/20 hover:from-teal-800 hover:to-orange-600">
                           Sign Up
                         </Button>
                       </motion.div>
@@ -173,7 +147,7 @@ export function Root() {
               {/* Mobile menu button */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 rounded-lg hover:bg-gray-100"
+                className="rounded-lg p-2 text-teal-900 hover:bg-teal-50 md:hidden"
               >
                 {mobileMenuOpen ? (
                   <X className="w-6 h-6" />
@@ -190,24 +164,22 @@ export function Root() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden py-4 border-t border-gray-200"
+              className="border-t border-teal-900/10 py-4 md:hidden"
             >
               <nav className="flex flex-col space-y-1">
                 {navigation.map((item) => {
-                  const Icon = navIcons[item.name];
                   const isActive = location.pathname === item.path;
                   return (
                     <Link
                       key={item.path}
                       to={item.path}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors ${
+                      className={`rounded-lg px-3 py-2 font-semibold transition-colors ${
                         isActive
-                          ? 'bg-gradient-to-r from-blue-400 to-purple-400 text-white'
-                          : 'text-gray-700 hover:bg-gray-100'
+                          ? 'bg-teal-700 text-white'
+                          : 'text-slate-700 hover:bg-orange-50 hover:text-teal-800'
                       }`}
                     >
-                      <Icon className="w-5 h-5" />
                       <span>{item.name}</span>
                     </Link>
                   );
@@ -217,16 +189,14 @@ export function Root() {
                     <Link
                       to="/profile"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center space-x-2 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100"
+                      className="rounded-lg px-3 py-2 font-semibold text-slate-700 hover:bg-orange-50 hover:text-teal-800"
                     >
-                      <User className="w-5 h-5" />
                       <span>{user.email?.split('@')[0] ?? 'Profile'}</span>
                     </Link>
                     <button
                       onClick={() => { setMobileMenuOpen(false); handleLogout(); }}
-                      className="flex items-center space-x-2 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 w-full text-left"
+                      className="w-full rounded-lg px-3 py-2 text-left font-semibold text-slate-700 hover:bg-orange-50 hover:text-teal-800"
                     >
-                      <LogOut className="w-5 h-5" />
                       <span>Logout</span>
                     </button>
                   </>
@@ -235,17 +205,15 @@ export function Root() {
                     <Link
                       to="/auth"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center space-x-2 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100"
+                      className="rounded-lg px-3 py-2 font-semibold text-slate-700 hover:bg-orange-50 hover:text-teal-800"
                     >
-                      <LogIn className="w-5 h-5" />
                       <span>Sign In</span>
                     </Link>
                     <Link
                       to="/auth?mode=signup"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-gradient-to-r from-blue-400 to-purple-400 text-white"
+                      className="rounded-lg bg-gradient-to-r from-teal-700 to-orange-500 px-3 py-2 font-semibold text-white"
                     >
-                      <User className="w-5 h-5" />
                       <span>Sign Up</span>
                     </Link>
                   </>
@@ -262,9 +230,9 @@ export function Root() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white/80 backdrop-blur-md border-t border-gray-200 mt-16">
+      <footer className="mt-16 border-t border-teal-900/10 bg-white/75 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center text-gray-600 text-sm">
+          <div className="text-center text-sm text-slate-600">
             <p>© 2026 SignVerse. Empowering communication through sign language.</p>
           </div>
         </div>
@@ -286,14 +254,14 @@ export function Root() {
               }}
               className="mx-auto mb-4"
             >
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-400 via-purple-400 to-pink-400 rounded-full flex items-center justify-center shadow-lg">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-teal-700 via-emerald-500 to-orange-400 shadow-lg shadow-teal-900/20">
                 <Hand className="w-12 h-12 text-white" />
               </div>
             </motion.div>
-            <DialogTitle className="text-center text-3xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <DialogTitle className="bg-gradient-to-r from-teal-700 via-emerald-600 to-orange-500 bg-clip-text text-center text-3xl font-bold text-transparent">
               Welcome to SignVerse
             </DialogTitle>
-            <DialogDescription className="text-gray-700 leading-relaxed text-center text-base pt-4">
+            <DialogDescription className="pt-4 text-center text-base leading-relaxed text-slate-700">
               SignVerse is an AI-powered platform bridging the communication gap between hearing and deaf communities. With over 70 million deaf people worldwide relying on sign language, we're making it accessible to everyone through cutting-edge technology. Our mission is to foster social inclusion, empower independence, and create a world where communication knows no barriers. Join us in building a more inclusive society where sign language is recognized, celebrated, and accessible to all.
             </DialogDescription>
           </DialogHeader>

@@ -22,10 +22,10 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 export function Dashboard() {
   const [favorites] = useState(signDictionary.slice(0, 4));
   const [recentActivity] = useState([
-    { id: 1, action: 'Learned sign', item: 'hello', time: '2 hours ago', icon: BookmarkPlus, color: 'bg-blue-100 text-blue-600' },
-    { id: 2, action: 'Used AI Dictionary', item: 'thank you', time: '5 hours ago', icon: MessageSquare, color: 'bg-purple-100 text-purple-600' },
-    { id: 3, action: 'Video call session', item: '15 minutes', time: '1 day ago', icon: Video, color: 'bg-green-100 text-green-600' },
-    { id: 4, action: 'Voice to text', item: 'Practice session', time: '2 days ago', icon: Mic, color: 'bg-orange-100 text-orange-600' },
+    { id: 1, action: 'Learned sign', item: 'hello', time: '2 hours ago', icon: BookmarkPlus, color: 'bg-teal-100 text-teal-700' },
+    { id: 2, action: 'Used AI Dictionary', item: 'thank you', time: '5 hours ago', icon: MessageSquare, color: 'bg-amber-100 text-amber-700' },
+    { id: 3, action: 'Video call session', item: '15 minutes', time: '1 day ago', icon: Video, color: 'bg-emerald-100 text-emerald-700' },
+    { id: 4, action: 'Voice to text', item: 'Practice session', time: '2 days ago', icon: Mic, color: 'bg-orange-100 text-orange-700' },
   ]);
 
   const stats = [
@@ -34,8 +34,8 @@ export function Dashboard() {
       value: '0',
       unit: 'signs',
       icon: Target,
-      color: 'text-blue-600',
-      bgColor: 'bg-gradient-to-br from-blue-400 to-cyan-400',
+      color: 'text-teal-700',
+      bgColor: 'bg-gradient-to-br from-teal-600 to-emerald-400',
       trend: '+8 this week'
     },
     {
@@ -43,8 +43,8 @@ export function Dashboard() {
       value: '0',
       unit: 'calls',
       icon: Video,
-      color: 'text-purple-600',
-      bgColor: 'bg-gradient-to-br from-purple-400 to-pink-400',
+      color: 'text-orange-700',
+      bgColor: 'bg-gradient-to-br from-orange-500 to-amber-400',
       trend: '+3 this week'
     },
     {
@@ -52,8 +52,8 @@ export function Dashboard() {
       value: '0',
       unit: 'questions',
       icon: MessageSquare,
-      color: 'text-green-600',
-      bgColor: 'bg-gradient-to-br from-green-400 to-emerald-400',
+      color: 'text-emerald-700',
+      bgColor: 'bg-gradient-to-br from-emerald-600 to-teal-400',
       trend: '+45 this week'
     },
     {
@@ -61,20 +61,20 @@ export function Dashboard() {
       value: '0',
       unit: 'hours',
       icon: Clock,
-      color: 'text-orange-600',
-      bgColor: 'bg-gradient-to-br from-orange-400 to-red-400',
+      color: 'text-rose-700',
+      bgColor: 'bg-gradient-to-br from-rose-500 to-orange-400',
       trend: '+2.5h this week'
     },
   ];
 
   const weeklyProgress = [
-    { id: 'mon', day: 'Mon', minutes: 45, color: '#60a5fa' },
-    { id: 'tue', day: 'Tue', minutes: 30, color: '#a78bfa' },
-    { id: 'wed', day: 'Wed', minutes: 60, color: '#f472b6' },
-    { id: 'thu', day: 'Thu', minutes: 25, color: '#2dd4bf' },
-    { id: 'fri', day: 'Fri', minutes: 50, color: '#34d399' },
-    { id: 'sat', day: 'Sat', minutes: 40, color: '#fb923c' },
-    { id: 'sun', day: 'Sun', minutes: 35, color: '#fbbf24' },
+    { id: 'mon', day: 'Mon', minutes: 45, color: '#0f766e' },
+    { id: 'tue', day: 'Tue', minutes: 30, color: '#14b8a6' },
+    { id: 'wed', day: 'Wed', minutes: 60, color: '#f97316' },
+    { id: 'thu', day: 'Thu', minutes: 25, color: '#f59e0b' },
+    { id: 'fri', day: 'Fri', minutes: 50, color: '#10b981' },
+    { id: 'sat', day: 'Sat', minutes: 40, color: '#e11d48' },
+    { id: 'sun', day: 'Sun', minutes: 35, color: '#84cc16' },
   ];
 
   const maxMinutes = Math.max(...weeklyProgress.map(d => d.minutes));
@@ -102,7 +102,7 @@ export function Dashboard() {
       {/* Animated Background */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <motion.div
-          className="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
+          className="absolute top-0 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"
           animate={{
             x: [0, 100, 0],
             y: [0, -50, 0],
@@ -115,7 +115,7 @@ export function Dashboard() {
           }}
         />
         <motion.div
-          className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"
+          className="absolute bottom-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl"
           animate={{
             x: [0, -100, 0],
             y: [0, 50, 0],
@@ -128,7 +128,7 @@ export function Dashboard() {
           }}
         />
         <motion.div
-          className="absolute top-1/2 left-1/2 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl"
+          className="absolute top-1/2 left-1/2 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"
           animate={{
             scale: [1, 1.5, 1],
             rotate: [0, 180, 360]
@@ -149,10 +149,10 @@ export function Dashboard() {
       >
         {/* Header */}
         <motion.div variants={itemVariants} className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-teal-700 via-emerald-600 to-orange-500 bg-clip-text text-transparent">
           Dashboard
         </h1>
-        <p className="text-sm sm:text-base text-gray-600">Welcome back! Here's your learning progress</p>
+        <p className="text-sm sm:text-base text-slate-600">Welcome back! Here's your learning progress</p>
       </motion.div>
 
       {/* Stats Grid */}
@@ -250,11 +250,11 @@ export function Dashboard() {
                 {/* Summary */}
                 <div className="pt-4 border-t grid grid-cols-2 gap-4 text-center">
                   <div>
-                    <p className="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">285</p>
+                    <p className="text-2xl font-bold bg-gradient-to-r from-teal-700 to-emerald-500 bg-clip-text text-transparent">285</p>
                     <p className="text-sm text-gray-600">Total Minutes</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold bg-gradient-to-r from-green-500 to-emerald-500 bg-clip-text text-transparent">41</p>
+                    <p className="text-2xl font-bold bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">41</p>
                     <p className="text-sm text-gray-600">Avg per Day</p>
                   </div>
                 </div>
