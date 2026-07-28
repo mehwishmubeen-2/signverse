@@ -63,7 +63,8 @@ export function Auth() {
       if (isLogin) {
         await login(formData.email, formData.password);
         toast.success('Welcome back!');
-        navigate('/');
+        const returnTo = searchParams.get('returnTo');
+        navigate(returnTo || '/');
       } else {
         await signup(formData.email, formData.password);
         toast.success('Account created! You can now sign in.');

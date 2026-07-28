@@ -50,13 +50,23 @@ export function Root() {
   };
 
   const navigation = [
-    { name: 'Home', path: '/', icon: Home },
-    { name: 'AI Chatbot', path: '/dictionary', icon: BookOpen },
-    { name: 'Sign to Text', path: '/sign-to-text', icon: Camera },
-    { name: 'Voice to Text', path: '/voice-to-text', icon: Mic },
-    { name: 'Video Call', path: '/video-call', icon: Video },
-    { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+    { name: 'Home', path: '/' },
+    { name: 'AI Chatbot', path: '/dictionary' },
+    { name: 'Sign to Text', path: '/sign-to-text' },
+    { name: 'Voice to Text', path: '/voice-to-text' },
+    { name: 'Video Call', path: '/video-call' },
+    { name: 'Dashboard', path: '/dashboard' },
   ];
+
+  // Icons mapped by name for the nav
+  const navIcons: Record<string, React.ElementType> = {
+    'Home': Home,
+    'AI Chatbot': BookOpen,
+    'Sign to Text': Camera,
+    'Voice to Text': Mic,
+    'Video Call': Video,
+    'Dashboard': LayoutDashboard,
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
@@ -88,13 +98,10 @@ export function Root() {
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-2">
               {navigation.slice(0, 6).map((item) => {
-                const Icon = item.icon;
+                const Icon = navIcons[item.name];
                 const isActive = location.pathname === item.path;
                 return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                  >
+                  <Link key={item.path} to={item.path}>
                     <motion.div
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
@@ -187,7 +194,7 @@ export function Root() {
             >
               <nav className="flex flex-col space-y-1">
                 {navigation.map((item) => {
-                  const Icon = item.icon;
+                  const Icon = navIcons[item.name];
                   const isActive = location.pathname === item.path;
                   return (
                     <Link

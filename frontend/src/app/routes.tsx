@@ -5,7 +5,8 @@ import { Home } from "./pages/Home";
 import { SignDictionary } from "./pages/SignDictionary";
 import { SignToText } from "./pages/SignToText";
 import { VoiceToText } from "./pages/VoiceToText";
-import { VideoCall } from "./pages/VideoCall";
+import VideoCall from "./pages/VideoCall";
+import { VideoCallLanding } from "./pages/VideoCallLanding";
 import { Dashboard } from "./pages/Dashboard";
 import { Profile } from "./pages/Profile";
 import { Auth } from "./pages/Auth";
@@ -28,6 +29,11 @@ export const router = createBrowserRouter([
     Component: ResetPassword,
   },
   {
+    // Full-screen video call — outside Root so no nav header overlaid
+    path: "/call/:roomId",
+    Component: VideoCall,
+  },
+  {
     // Public layout — accessible without login
     path: "/",
     Component: Root,
@@ -36,7 +42,7 @@ export const router = createBrowserRouter([
       { path: "dictionary", Component: SignDictionary },
       { path: "sign-to-text", Component: SignToText },
       { path: "voice-to-text", Component: VoiceToText },
-      { path: "video-call", Component: VideoCall },
+      { path: "video-call", Component: VideoCallLanding },
       {
         // Protected — must be logged in
         Component: ProtectedRoute,

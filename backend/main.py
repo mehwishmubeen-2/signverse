@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.Chatbot import router as chatbot_router
-
+from app.VideoCall.router import router as video_call_router
 from app.api import auth
 
 app = FastAPI(title="SignVerse API", version="1.0.0")
@@ -11,7 +11,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
+        "http://localhost:5174",
         "http://127.0.0.1:5173",
+        "http://127.0.0.1:5174",
         "http://localhost:3000",
     ],
     allow_credentials=True,
@@ -20,8 +22,8 @@ app.add_middleware(
 )
 
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
-app.include_router(chatbot_router, prefix="/chatbot", tags=["chatbot"])  # ← ADD THIS
-
+app.include_router(chatbot_router, prefix="/chatbot", tags=["chatbot"])
+app.include_router(video_call_router)   # ← THIS LINE WAS MISSING
 
 
 @app.get("/")
